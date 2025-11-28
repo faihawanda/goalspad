@@ -1,0 +1,27 @@
+/* TOP BAR */
+.topbar {
+    width: 100%;
+   font-size: 14px;
+   padding: 12px 20px;
+ border-bottom: 1px solid rgba(0, 0, 0, 0.12);
+ }
+ .username {
+   background: #fff;
+   border: 1px solid $border-color;
+   padding: 6px 12px;
+   border-radius: 8px;
+   font-size: 14px;
+ }
+
+
+ .logout-btn {
+   background: $primary;
+   color: white;
+   border-radius: 8px;
+   &:hover {
+     background: white;
+     color: $primary;
+   }
+ }
+
+

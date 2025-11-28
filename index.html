@@ -1,0 +1,217 @@
+<!-- Landing Page -->
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Landing</title>
+    <!-- Bootstrap -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+    <!-- CSS -->
+    <link rel="stylesheet" href="css/main.css">
+</head>
+
+<body>
+    <!-- Font Popping -->
+    <style>
+        * {
+            font-family: 'Poppins', sans-serif !important;
+        }
+    </style>
+
+    <!-- NAVBAR -->
+    <nav>
+        <h1 class="logo">✦ GoalsPad</h1>
+        <!-- DESKTOP MENU -->
+        <ul class="nav-menu">
+            <li><a href="#hero">Home</a></li>
+            <li><a href="#">Features</a></li>
+            <li><a href="#">Testimonials</a></li>
+            <li><a href="#">About</a></li>
+        </ul>
+
+        <!-- BUTTON LOGIN -->
+        <a href="./login.html" class="btn nav-btn">Get Started</a>
+
+        <!-- HAMBURGER (RESPONSIVE) -->
+        <div class="hamburger" onclick="toggleMenu()">
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+
+        <!-- MOBILE MENU (RESPONSIVE) -->
+        <div class="mobile-menu" id="mobileMenu">
+            <a href="#">Home</a>
+            <a href="#">Features</a>
+            <a href="#">Testimonials</a>
+            <a href="#">About</a>
+            <a href="#" class="btn">Get Started</a>
+        </div>
+    </nav>
+    <!-- JS HAMBURGER MENU -->
+    <script>
+        function toggleMenu() {
+            document.getElementById("mobileMenu").classList.toggle("show");
+        }
+    </script>
+
+    <!-- HERO SECTION -->
+    <section class="hero bg-white">
+        <div class="hero-image">
+            <img class="magnet" src="./assets/hero-illustration.png" alt="Hero Illustration">
+        </div>
+
+        <h1 class="rotating-text">
+            <span id="slide-text">Stay Organize.</span>
+        </h1>
+        <p>
+            GoalsPad helps you turn your daily chaos into clear, trackable
+            progress — from setting goals to completing your to-do lists.
+        </p>
+    </section>
+
+    <!-- FEATURES SECTION -->
+    <section class="feature-section">
+        <h2 class="section-title text-animate">How GoalsPad Help You Reach Your Goals</h2>
+
+        <div class="feature-grid-combined">
+            <div class="feature-card large">
+                <div class="feature-text">
+                    <p class="feature-title">Goals Board</p>
+                    <h3>Set your personal goals. <br>Make it happen.</h3>
+                    <span class="arrow-icon">&#8594;</span>
+                </div>
+                <div class="feature-graphic graphic-goals"></div>
+            </div>
+
+            <div class="feature-card small">
+                <div class="feature-text">
+                    <p class="feature-title">To Do List</p>
+                    <h3>Mark off tasks. Stay accountable.</h3>
+                    <span class="arrow-icon">&#8594;</span>
+                </div>
+                <div class="feature-graphic graphic-todo"></div>
+            </div>
+
+            <div class="feature-card small">
+                <div class="feature-text">
+                    <p class="feature-title">Calendar</p>
+                    <h3>Plan your schedule with ease.</h3>
+                    <span class="arrow-icon">&#8594;</span>
+                </div>
+                <div class="feature-graphic graphic-calendar"></div>
+            </div>
+
+            <div class="feature-card large">
+                <div class="feature-text">
+                    <p class="feature-title">Activity Tracking</p>
+                    <h3>Track Your Activity <br>Effortlessly.</h3>
+                    <span class="arrow-icon">&#8594;</span>
+                </div>
+                <div class="feature-graphic graphic-goals"></div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- TESTIMONIALS SECTION -->
+    <section class="testimonials">
+        <h2>What Our Users Are Saying</h2>
+
+        <div class="grid">
+            <!-- BIG CARD -->
+            <div class="card big">
+                <p>GoalsPad helps me stay organized <br>and make steady progress.</p>
+                <div class="user">
+                    <img src="assets/testimonial-pic.png" />
+                    <div>
+                        <h4>Faiha Wanda</h4>
+                        <span>University of Oxford</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SMALL CARD -->
+            <div class="card small">
+                <p>It really helps me <br>achieve my goals.</p>
+                <div class="user">
+                    <img src="/assets/testimonial-pic.png" />
+                    <div>
+                        <h4>Khalista</h4>
+                        <span>Harvard University</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SMALL CARD -->
+            <div class="card small">
+                <p>Such a helpful tool. It keeps <br>me focused on my goals.</p>
+                <div class="user">
+                    <img src="assets/testimonial-pic.png" />
+                    <div>
+                        <h4>Dinna</h4>
+                        <span>University of Cambridge</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- BIG CARD -->
+            <div class="card big">
+                <p>GoalsPad keeps me consistent <br>and motivated toward my goals.</p>
+                <div class="user">
+                    <img src="/assets/testimonial-pic.png" />
+                    <div>
+                        <h4>Jason Wang</h4>
+                        <span>Stanford University</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA SECTION -->
+    <section class="cta">
+        <div class="cta-content">
+            <h2>Ready to Upgrade<br>Your Productivity?</h2>
+            <p>
+                GoalsPad is built to make productivity simple.
+                From tracking goals to managing tasks, we help
+                you stay organized and focused — every day.
+            </p>
+            <a href="#" class="cta-btn">Start Your Journey</a>
+        </div>
+        <div class="cta-image">
+            <img src="./assets/cto-illustration.png" alt="illustration">
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer-section">
+        <div class="footer-container">
+            <div class="footer-left">
+                <img src="/assets/footer-character.png" alt="Character">
+            </div>
+            <div class="footer-center">
+                <h2 class="brand">✦ GoalsPad</h2>
+
+                <nav class="footer-menu">
+                    <a href="#">Home</a>
+                    <a href="#">Features</a>
+                    <a href="#">Testimonials</a>
+                    <a href="#">About</a>
+                </nav>
+                <hr class="line">
+                <p class="copy">@2025 GoalsPad</p>
+            </div>
+
+        </div>
+    </footer>
+
+    <!-- JS -->
+    <script src="./js/landing.js"></script>
+    <script src="./js/auth.js"></script>
+</body>
+
+</html>

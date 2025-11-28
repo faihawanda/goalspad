@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+  <!-- Bootstrap -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+  <!-- CSS -->
+  <link rel="stylesheet" href="css/main.css">
+</head>
+
+<body>
+  <!-- Font Poppins -->
+  <style>
+    * {
+      font-family: 'Poppins', sans-serif !important;
+    }
+  </style>
+
+  <div class="dashboard-container d-flex">
+    <!-- SIDEBAR -->
+    <aside class="sidebar p-4">
+      <h3 class="logo mb-4">✦ GoalsPad</h3>
+      <ul class="nav flex-column sidebar-menu">
+        <li class="nav-item">
+          <a href="dashboard.html" class="nav-link">
+            <img src="./assets/icon-dashboard.png" class="nav-icon" alt="">
+            <span>Dashboard</span>
+          </a>
+        </li>
+        <li class="nav-item">
+          <a href="_goalsboard.html" class="nav-link active">
+            <img src="./assets/icon-goalsboard.png" class="nav-icon" alt="">
+            <span>Goals Board</span>
+          </a>
+        </li>
+        <li class="nav-item">
+          <a href="_todolist.html" class="nav-link ">
+            <img src="./assets/icon-todolist.png" class="nav-icon" alt="">
+            <span>To Do List</span>
+          </a>
+        </li>
+
+      </ul>
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="flex-fill p-4 main-content">
+
+      <!-- TOP BAR -->
+      <div class="topbar d-flex justify-content-between align-items-center mb-4">
+        <div class="d-flex align-items-center gap-3">
+          <div class="date-box">Friday, November 14</div>
+        </div>
+        <button class="btn logout-btn">Logout</button>
+      </div>
+
+      <!-- Header -->
+      <section class="board-section">
+        <div class="board-header">
+          <h2>Goals Board</h2>
+          <button id="addMemoBtn">+</button>
+        </div>
+
+
+        <div id="board" class="board-area">
+          <!-- Memo muncul otomatis -->
+        </div>
+
+
+        <!-- Modal -->
+        <div id="memoModal" class="modal">
+          <div class="modal-content">
+            <button id="closeModalBtn" class="close">✕</button>
+
+            <label>Memo Type:</label>
+            <select id="memoType">
+              <option value="text">Text Memo</option>
+            </select>
+
+            <label>Choose Color:</label>
+            <select id="memoColor">
+              <option value="#324090">Periwinkle Blue</option>
+              <option value="#6676D6">Slate Purple</option>
+              <option value="#535B8C">Indigo Blue</option>
+              <option value="#3F56E0">Lavender Blue</option>
+              <option value="#8E9CEB">Pastel Periwinkle</option>
+            </select>
+
+            <label>Content:</label>
+            <textarea id="memoContent" placeholder="Write something..."></textarea>
+
+            <label>Upload Image:</label>
+            <input type="file" id="memoImage" accept="image/*">
+
+            <img id="imagePreview" style="width:100%;border-radius:10px;margin-top:8px;display:none;">
+
+            <button id="createMemoBtn" class="primary">Create Memo</button>
+          </div>
+        </div>
+
+    </main>
+  </div>
+
+
+  <script src="./js/goalsboard.js"></script>
+</body>
+
+</html>

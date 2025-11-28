@@ -1,0 +1,14 @@
+// File utama yang akan di-compile menjadi main.css (difolder css)
+@import "core/variables";
+
+@import "components/sidebar";
+@import "components/topbar";
+
+@import "page/calender";
+@import "page/dashboard";
+@import "page/goalsboard";
+@import "page/todolist";
+@import "page/activitytracking";
+
+@import "page/auth";
+@import "page/landing";

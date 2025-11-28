@@ -1,0 +1,98 @@
+/* style.scss — Simple clean, match screenshot */
+$bg: #f6f8fb;
+$card: #ffffff;
+$accent: #5663f0; /* blue */
+$muted: #7b8190;
+$text: #0f1724;
+$tag-personal-bg: #eef2ff;
+$tag-work-bg: #eaf7ff;
+$tag-health-bg: #f0f7ff;
+
+
+*{box-sizing:border-box}
+body{
+ margin:0;
+ font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto;
+ background:$bg;
+ color:$text;
+ padding:28px;
+}
+.app{max-width:1100px;margin:0 auto;}
+
+
+/* header top area */
+.topbar{display:flex;justify-content:space-between;align-items:flex-end;gap:12px}
+.topbar h1{margin:0;font-size:28px;color:#111;font-weight:700}
+.topbar .muted{margin:4px 0 0;color:$muted;font-size:14px}
+.progress-info{color:$muted;font-size:14px}
+
+
+/* cards */
+.card{background:$card;border-radius:12px;padding:18px;margin-top:18px;box-shadow:0 6px 20px rgba(16,24,40,0.04);border:1px solid rgba(15,20,30,0.03)}
+
+
+/* progress track */
+.progress-track{height:12px;background:#eceef8;border-radius:999px;overflow:hidden}
+.progress-fill{height:100%;width:0;background:linear-gradient(90deg,$accent,#7b83ff);transition:width .28s cubic-bezier(.22,.9,.32,1)}
+
+
+/* tasks card header */
+.tasks-head{display:flex;justify-content:space-between;align-items:center}
+.tasks-head h2{margin:0;font-size:20px;font-weight:700;color:#16161a}
+
+
+/* filter buttons */
+.filters{display:flex;gap:8px}
+.filter-btn{
+ padding:8px 12px;border-radius:8px;border:none;background:#f3f5ff;color:$muted;cursor:pointer;font-weight:600;
+}
+.filter-btn.active{background:$accent;color:white;box-shadow:0 8px 20px rgba(86,99,240,0.12)}
+
+
+/* add task */
+.add-task{display:flex;gap:10px;margin-top:16px}
+#task-input{
+ flex:1;padding:14px;border-radius:8px;border:1px solid #eef0fb;font-size:15px;background:#fff;outline:none
+}
+#task-input:focus{box-shadow:0 8px 24px rgba(86,99,240,0.06)}
+.add-btn{width:52px;background:$accent;color:#fff;border-radius:8px;border:none;font-size:22px;font-weight:700;cursor:pointer}
+
+
+/* list */
+.task-list{margin-top:18px;display:flex;flex-direction:column;gap:14px}
+
+
+/* task item */
+.task{
+ display:flex;align-items:flex-start;gap:12px;padding:14px;border-radius:10px;background:#fff;border:1px solid #f0f2ff;
+ align-items:center;
+}
+.task-row{display:flex;flex:1;flex-direction:column}
+.checkbox{width:18px;height:18px;margin-top:2px}
+.task-title{font-weight:600;margin:0 0 8px 0;font-size:16px}
+.task-title.done{text-decoration:line-through;color:$muted;font-weight:600}
+.task-meta{display:flex;gap:10px;align-items:center;color:$muted;font-size:13px}
+.icon-actions{display:flex;flex-direction:row;gap:12px;margin-left:8px;align-items:center}
+
+
+/* icon buttons */
+.icon-btn{background:transparent;border:none;cursor:pointer;color:$muted;font-size:16px;padding:6px;border-radius:8px}
+.icon-btn:hover{background:rgba(15,20,30,0.03);color:#111}
+
+
+/* small tag */
+.tag{padding:6px 9px;border-radius:999px;font-weight:700;font-size:12px}
+.tag.personal{background:$tag-personal-bg;color:darken($accent,10%)}
+.tag.work{background:#fff0d9;color:#c46b00}
+.tag.health{background:#eef9ff;color:#0b6b9a}
+
+
+/* separators */
+.divider{height:1px;background:#f1f3fb;margin-top:10px}
+
+
+/* responsive */
+@media (max-width:900px){
+ .topbar{flex-direction:column;align-items:flex-start}
+ .progress-info{margin-top:8px}
+}

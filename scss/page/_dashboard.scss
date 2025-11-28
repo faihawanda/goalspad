@@ -1,0 +1,91 @@
+body {
+  background: #f4f4f4;
+  font-family: "Poppins", sans-serif;
+}
+
+.dashboard-container {
+  height: 100vh;
+}
+
+
+/* Toggle button (tidak tampil di desktop) */
+.main {
+  padding-left: 200px;
+}
+
+.sidebar-toggle {
+  position: fixed;
+  top: 18px;
+  left: 18px;
+  z-index: 3000;
+  font-size: 28px;
+  background: #4F6AF3;
+  border: none;
+  color: #fff;
+  padding: 8px 14px;
+  border-radius: 8px;
+  display: none;
+  cursor: pointer;
+}
+
+/* RESPONSIVE MODE — sidebar disembunyikan */
+@media (max-width: 768px) {
+  .sidebar {
+    position: fixed;
+    left: -250px; // tetap ukurannya sesuai width-mu
+    top: 0;
+    height: 100vh;
+    z-index: 2000;
+    transition: left 0.3s ease;
+  }
+
+  /* Kalau dibuka */
+  .sidebar.open {
+    left: 0;
+  }
+
+  .sidebar-toggle {
+    display: block;
+  }
+}
+
+
+
+
+/* QUOTES */
+.quote-card {
+  background: $primary;
+  border-radius: 12px;
+  height: 300px;
+}
+.Text-quotes{
+    color: white;
+    font-size: 24px;
+    font-weight: 500;
+    font-style: italic;
+}
+
+
+.see-btn{
+    background: white;
+    color: $primary;
+    border-radius: 8px;
+    width: 137px;
+    font-size: 14px;
+    height: 36.49px;
+    margin-top: 55px;
+
+
+    &:hover {
+        color: $primary;
+        background: $light-gray;
+    }
+}
+
+  .Text-quotes {
+    transition: opacity 0.6s ease;
+  }
+
+
+
+

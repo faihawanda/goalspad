@@ -1,0 +1,75 @@
+/* ================================================
+   BASE COLOR VARIABLES
+================================================ */
+$biru-tua: #324090;
+$biru-muda: #3f56e0;
+$abu-netral: #a6a6a6;
+$putih-cerah: #fafafa;
+$hitam-gelap: #0d0d14;
+
+/* ================================================
+   GLOBAL COLORS
+================================================ */
+$primary: #5563d6;          // dari footer, paling konsisten sebagai warna utama
+$blue: #3f56e0;             // dipertahankan sebagai secondary blue
+$light-gray: #e8e8e8;
+$border-color: #e0e0e0;
+$black: #000;
+$border: #ddd;
+$grid: #e5e5e5;
+$light-bg: #f7f7fc;
+
+/* ================================================
+   EXTRA BRAND COLORS
+================================================ */
+$primary-blue: #4f46e5;
+$primary-purple: #6b7280;
+$accent-purple: #8b5cf6;
+$dark-text: #1f2937;
+$graphic-dark-purple: #535b8c;
+
+/* Shadow */
+$shadow-color: rgba(0, 0, 0, 0.05);
+$hover-shadow-color: rgba(0, 0, 0, 0.15);
+
+/* Cards */
+$card-border-radius: 24px;
+
+/* ================================================
+   THEME MAPS
+================================================ */
+$theme-light: (
+  bg: #f6f6f8,
+  sidebar-bg: #ffffff,
+  text: #1f1f1f,
+  border: #e1e1e1,
+  card: #ffffff,
+  muted: #7a7a7a,
+  primary: $biru-tua
+);
+
+$theme-dark: (
+  bg: #121217,
+  sidebar-bg: #1b1b1f,
+  text: #e9e9e9,
+  border: #2b2b2f,
+  card: #161619,
+  muted: #dbdbdb,
+  primary: $biru-muda
+);
+
+/* ================================================
+   MIXINS
+================================================ */
+@mixin card-base {
+  background-color: white;
+  border-radius: $card-border-radius;
+  box-shadow: 0 5px 15px $shadow-color;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  overflow: hidden;
+  position: relative;
+  text-align: left;
+}
+
+$text-dark:$black;
+$muted: #6c757d;

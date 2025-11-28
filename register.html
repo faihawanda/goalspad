@@ -1,0 +1,70 @@
+<!-- Register Page -->
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Register</title>
+  <!-- Bootstrap -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+  <!-- CSS -->
+  <link rel="stylesheet" href="css/main.css">
+  <!-- Boxicons -->
+  <link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet">
+</head>
+
+<body class="register-page">
+  <!-- Untuk melindungi page Dashboard -->
+  <script>
+    if (localStorage.getItem("isLoggedIn") === "true") {
+      window.location.href = "dashboard.html";
+    }
+  </script>
+
+  <!-- Font Poppins -->
+  <style>
+    * {
+      font-family: 'Poppins', sans-serif !important;
+    }
+  </style>
+
+  <!-- REGISTER PAGE -->
+  <div class="signup-wrapper d-flex justify-content-center align-items-center">
+
+    <!-- FORM SECTION -->
+    <div class="signup-box text-center">
+      <h2 class="fw-bold mb-3">Welcome to GoalsPad!</h2>
+      <p class="text-muted mb-5">Begin your journey. Set goals, track progress, and stay organized.</p>
+
+      <form id="signupForm">
+        <input id="fullname" type="text" class="form-control form-control-lg mb-3" placeholder="Full Name">
+        <input id="email" type="email" class="form-control form-control-lg mb-3" placeholder="Email">
+        <input id="password" type="password" class="form-control form-control-lg mb-5" placeholder="Password">
+
+        <button type="submit" class="btn btn-primary w-100 btn-lg mb-4 auth-btn">Register</button>
+
+        <div class="text-center small text-muted mb-3">Or Continue With</div>
+
+        <div class="d-flex justify-content-center gap-3 social-icons mb-5">
+          <button class="btn btn-light rounded-circle d-flex py-2 justify-content-center align-items-center"
+            style="width: 50px; height: 50px;"><i class='bx bxl-google ' style="font-size: 28px"></i></button>
+          <button class="btn btn-light rounded-circle d-flex py-2 justify-content-center align-items-center"
+            style="width: 50px; height: 50px;"><i class='bx bxl-apple' style="font-size: 28px"></i></button>
+          <button class="btn btn-light rounded-circle d-flex py-2 justify-content-center align-items-center"
+            style="width: 50px; height: 50px;"><i class='bx bxl-facebook' style="font-size: 28px"></i></button>
+        </div>
+
+        <p class="small">Already have an account? <a href="login.html">Log In</a></p>
+      </form>
+    </div>
+
+    <!-- DECORATION IMAGE -->
+    <img src="./assets/illustration-register.png" class="signup-illustration" alt="">
+  </div>
+
+  <!-- JS -->
+  <script src="./js/auth.js"></script>
+</body>
+
+</html>

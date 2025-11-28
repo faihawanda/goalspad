@@ -1,0 +1,603 @@
+
+// ⚡ Global sizes
+$memo-width: 220px;
+$memo-radius: 14px;
+
+
+body {
+ background: #f4f4f4;
+}
+
+.dashboard-container {
+ height: 100vh;
+}
+
+
+
+
+/* ============================
+  BOARD AREA
+============================ */
+
+
+.board-section {
+ padding: 30px 50px;
+
+ .board-header {
+   display: flex;
+   justify-content: space-between;
+   align-items: center;
+   margin-bottom: 18px;
+
+
+
+   #addMemoBtn {
+     width: 42px;
+     height: 42px;
+     border-radius: 50%;
+     border: none;
+     background: $black;
+     color: white;
+     font-size: 24px;
+     cursor: pointer;
+   }
+ }
+
+
+ .board-area {
+   width: 100%;
+   height: 75vh;
+   border: 2px solid $border;
+   border-radius: 16px;
+   position: relative;
+   overflow: hidden;
+   background-image:
+     linear-gradient($grid 1px, transparent 1px),
+     linear-gradient(90deg, $grid 1px, transparent 1px);
+   background-size: 70px 70px;
+ }
+}
+
+
+/* ============================
+  MEMO CARD
+============================ */
+.memo {
+ position: absolute;
+ width: $memo-width;
+ min-height: 140px;
+ border-radius: $memo-radius;
+ padding: 16px 18px;
+ box-sizing: border-box;
+ color: white;
+ cursor: grab;
+ user-select: none;
+ box-shadow: 0 10px 26px rgba(0, 0, 0, 0.17);
+ display: flex;
+ flex-direction: column;
+ gap: 8px;
+ transition: box-shadow .15s ease, transform .12s ease;
+
+
+ &:active {
+   cursor: grabbing;
+   transform: scale(1.03);
+   box-shadow: 0 14px 32px rgba(0, 0, 0, 0.28);
+ }
+
+
+ .title {
+   font-weight: 700;
+   font-size: 18px;
+ }
+
+
+ .content {
+   font-size: 14px;
+   line-height: 1.4;
+ }
+
+
+ .date {
+   font-size: 12px;
+   opacity: .8;
+   margin-top: 6px;
+ }
+
+
+ .delete {
+   position: absolute;
+   bottom: 12px;
+   right: 12px;
+   width: 32px;
+   height: 32px;
+   border-radius: 50%;
+   border: none;
+   font-size: 15px;
+   cursor: pointer;
+   background: rgba(0,0,0,0.26);
+   color: white;
+   transition: 0.15s;
+
+
+   &:hover {
+     background: rgba(0,0,0,0.45);
+   }
+ }
+}
+
+
+/* ============================
+  MODAL SYSTEM
+============================ */
+/* ============================
+  MODAL SYSTEM — BEAUTIFIED
+============================ */
+.modal {
+ position: fixed;
+ inset: 0;
+ background: rgba(0,0,0,0.45);
+ backdrop-filter: blur(6px);
+ display: none;
+ justify-content: center;
+ align-items: center;
+ z-index: 999;
+
+
+ &.show {
+   display: flex;
+ }
+
+
+ .modal-content {
+   background: #ffffff;
+   padding: 26px 28px;
+   width: 360px;
+   border-radius: 18px;
+   box-shadow: 0 18px 42px rgba(0,0,0,0.28);
+   animation: pop 0.22s ease-out;
+   display: flex;
+   flex-direction: column;
+   gap: 14px;
+   position: relative;
+
+
+   /* Close button */
+   .close {
+     position: absolute;
+     top: 14px;
+     right: 14px;
+     border: none;
+     background: transparent;
+     font-size: 20px;
+     cursor: pointer;
+     opacity: 0.6;
+     transition: .15s;
+
+
+     &:hover {
+       opacity: 1;
+     }
+   }
+
+
+   /* Labels */
+   label {
+     font-size: 14px;
+     font-weight: 600;
+     margin-bottom: 4px;
+   }
+
+
+   /* Select & textarea styling */
+   select,
+   textarea {
+     width: 100%;
+     padding: 10px 12px;
+     border-radius: 10px;
+     border: 1.5px solid #e1e1e1;
+     font-size: 14px;
+     resize: none;
+     transition: .18s ease;
+
+
+     &:focus {
+       border-color: #5a97ff;
+       box-shadow: 0 0 0 3px rgba(90,151,255,0.25);
+       outline: none;
+     }
+   }
+
+
+   textarea {
+     height: 110px;
+   }
+
+
+   /* Main action btn */
+   .primary {
+     width: 100%;
+     background: #000;
+     color: white;
+     padding: 12px;
+     border-radius: 10px;
+     border: none;
+     font-size: 15px;
+     font-weight: 600;
+     cursor: pointer;
+     transition: .17s;
+
+
+     &:hover {
+       transform: translateY(-2px);
+       box-shadow: 0 8px 20px rgba(0,0,0,0.18);
+     }
+
+
+     &:active {
+       transform: translateY(0);
+       box-shadow: none;
+     }
+   }
+ }
+}
+
+
+// CSS nya
+body {
+  background: #f4f4f4;
+ }
+ 
+ 
+ .dashboard-container {
+  height: 100vh;
+ }
+ 
+ 
+ /* SIDEBAR */
+ .sidebar {
+  width: 250px;
+  background: #fff;
+  border-right: 1px solid #e0e0e0;
+ }
+ 
+ 
+ .sidebar .logo {
+  font-weight: 500;
+  color: #4F6AF3;
+  font-size: 26px;
+  letter-spacing: -1.2px;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.12);
+  padding-bottom: 13px;
+  padding-top: 15px;
+  padding-left: 15px
+      
+    }  
+
+ 
+ 
+ .sidebar .sidebar-menu {
+  list-style: none;
+  padding-left: 0;
+  margin-top: 20px;
+  }
+ 
+ 
+ .sidebar .sidebar-menu .nav-item {
+  margin-bottom: 6px;
+ }
+ 
+ 
+ .sidebar .sidebar-menu .nav-link {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 16px;
+  color: #333;
+  text-decoration: none;
+  border-radius: 8px;
+  font-weight: 500;
+  position: relative;
+  transition: 0.2s ease;
+ }
+ 
+ 
+ .sidebar .sidebar-menu .nav-link .nav-icon {
+  width: 20px;
+  height: 20px;
+  transition: 0.2s ease;
+ }
+ 
+ 
+ .sidebar .sidebar-menu .nav-link:hover {
+  background: rgba(63, 86, 224, 0.08);
+  color: #3F56E0;
+ }
+ 
+ 
+ .sidebar .sidebar-menu .nav-link:hover .nav-icon {
+  filter: brightness(0) saturate(100%) invert(33%) sepia(90%)
+    saturate(7400%) hue-rotate(225deg) brightness(94%) contrast(101%);
+ }
+ 
+ 
+ .sidebar .sidebar-menu .nav-link:hover::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 8px;
+  bottom: 8px;
+  width: 4px;
+  border-radius: 4px;
+  background: #3F56E0;
+  transition: 0.2s ease;
+ }
+ 
+ 
+ .sidebar .sidebar-menu .nav-link.active {
+  background: #3F56E0;
+  color: #fff;
+ }
+ 
+ 
+ .sidebar .sidebar-menu .nav-link.active .nav-icon {
+  filter: brightness(0) invert(1);
+ }
+ 
+ 
+ .sidebar .sidebar-menu .nav-link.active::before {
+  display: none;
+ }
+ 
+ 
+ /* TOP BAR */
+ .topbar {
+  width: 100%;
+  font-size: 14px;
+  padding: 12px 20px;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.12);
+ }
+ 
+ 
+ .username {
+  background: #fff;
+  border: 1px solid #e0e0e0;
+  padding: 6px 12px;
+  border-radius: 8px;
+  font-size: 14px;
+ }
+ 
+ 
+ .logout-btn {
+  background: #3F56E0;
+  color: white;
+  border-radius: 8px;
+ }
+ 
+ 
+ .logout-btn:hover {
+  background: white;
+  color: #3F56E0;
+ }
+ 
+ 
+ /* ============================
+   BOARD AREA
+ ============================ */
+ .board-section {
+  padding: 30px 50px;
+ }
+ 
+ 
+ .board-section .board-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 18px;
+ }
+ 
+ 
+ .board-section .board-header #addMemoBtn {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  border: none;
+  background: #000;
+  color: white;
+  font-size: 24px;
+  cursor: pointer;
+ }
+ 
+ 
+ .board-section .board-area {
+  width: 100%;
+  height: 75vh;
+  border: 2px solid #ddd;
+  border-radius: 16px;
+  position: relative;
+  background-image: linear-gradient(#e5e5e5 1px, transparent 1px),
+    linear-gradient(90deg, #e5e5e5 1px, transparent 1px);
+  background-size: 70px 70px;
+ }
+ 
+ 
+ /* ============================
+   MEMO CARD
+ ============================ */
+ .memo {
+  position: absolute;
+  width: 220px;
+  min-height: 140px;
+  border-radius: 14px;
+  padding: 16px 18px;
+  box-sizing: border-box;
+  color: white;
+  cursor: grab;
+  user-select: none;
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.17);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  transition: box-shadow 0.15s ease, transform 0.12s ease;
+ }
+ 
+ 
+ .memo:active {
+  cursor: grabbing;
+  transform: scale(1.03);
+  box-shadow: 0 14px 32px rgba(0, 0, 0, 0.28);
+ }
+ 
+ 
+ .memo .title {
+  font-weight: 700;
+  font-size: 18px;
+ }
+ 
+ 
+ .memo .content {
+  font-size: 14px;
+  line-height: 1.4;
+ }
+ 
+ 
+ .memo .date {
+  font-size: 12px;
+  opacity: 0.8;
+  margin-top: 6px;
+ }
+ 
+ 
+ .memo .delete {
+  position: absolute;
+  bottom: 12px;
+  right: 12px;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  border: none;
+  font-size: 15px;
+  cursor: pointer;
+  background: rgba(0, 0, 0, 0.26);
+  color: white;
+  transition: 0.15s;
+ }
+ 
+ 
+ .memo .delete:hover {
+  background: rgba(0, 0, 0, 0.45);
+ }
+ 
+ 
+ /* ============================
+   MODAL SYSTEM
+ ============================ */
+ .modal {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.45);
+  backdrop-filter: blur(6px);
+  display: none;
+  justify-content: center;
+  align-items: center;
+  z-index: 999;
+ }
+ 
+ 
+ .modal.show {
+  display: flex;
+ }
+ 
+ 
+ .modal .modal-content {
+  background: #ffffff;
+  padding: 26px 28px;
+  width: 360px;
+  border-radius: 18px;
+  box-shadow: 0 18px 42px rgba(0, 0, 0, 0.28);
+  animation: pop 0.22s ease-out;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  position: relative;
+ }
+ 
+ 
+ .modal .modal-content .close {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  border: none;
+  background: transparent;
+  font-size: 20px;
+  cursor: pointer;
+  opacity: 0.6;
+  transition: 0.15s;
+ }
+ 
+ 
+ .modal .modal-content .close:hover {
+  opacity: 1;
+ }
+ 
+ 
+ .modal .modal-content label {
+  font-size: 14px;
+  font-weight: 600;
+  margin-bottom: 4px;
+ }
+ 
+ 
+ .modal .modal-content select,
+ .modal .modal-content textarea {
+  width: 100%;
+  padding: 10px 12px;
+  border-radius: 10px;
+  border: 1.5px solid #e1e1e1;
+  font-size: 14px;
+  resize: none;
+  transition: 0.18s ease;
+ }
+ 
+ 
+ .modal .modal-content select:focus,
+ .modal .modal-content textarea:focus {
+  border-color: #5a97ff;
+  box-shadow: 0 0 0 3px rgba(90, 151, 255, 0.25);
+  outline: none;
+ }
+ 
+ 
+ .modal .modal-content textarea {
+  height: 110px;
+ }
+ 
+ 
+ .modal .modal-content .primary {
+  width: 100%;
+  background: #000;
+  color: white;
+  padding: 12px;
+  border-radius: 10px;
+  border: none;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.17s;
+ }
+ 
+ 
+ .modal .modal-content .primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.18);
+ }
+ 
+ 
+ .modal .modal-content .primary:active {
+  transform: translateY(0);
+  box-shadow: none;
+ }
+ 
+ 
+
+ 
